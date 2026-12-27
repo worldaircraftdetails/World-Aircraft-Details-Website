@@ -2,6 +2,15 @@
 // The secret lives only in Netlify's environment variables (NOTION_TOKEN).
 const DATA_SOURCE_ID = "443fc216-df97-8131-b0c9-000b2e2bef94";
 
+// How each plan choice reads in Notion.
+const PLANS = {
+  "Silver": "Silver (2 lavados)",
+  "Gold": "Gold (3 lavados)",
+  "Platinum": "Platinum (4 lavados)",
+  "One-time": "Un solo servicio",
+  "Not sure": "No sabe todavía",
+};
+
 const text = (v) => [{ text: { content: String(v ?? "").slice(0, 2000) } }];
 
 export const handler = async (event) => {
@@ -23,7 +32,7 @@ export const handler = async (event) => {
     "Email": { email: d.email || null },
     "Avión": { rich_text: text(enrollment ? [d.model, d.tail].filter(Boolean).join(" · ") : d.aircraft) },
     "Aeropuerto": { rich_text: text(enrollment ? [d.base, d.fbo].filter(Boolean).join(" · ") : d.airport) },
-    "Plan": { rich_text: text(d.plan) },
+    "Plan": { rich_text: text(PLANS[d.plan] || d.plan) },
     "Mensaje": { rich_text: text(enrollment ? d.care : d.note) },
   };
 
